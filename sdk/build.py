@@ -61,7 +61,7 @@ import zlib
 
 SDK = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SDK)
-API_VERSION = 6                # 2: msw_app_data and the data/ folder (2026-11-11); 3: msw_pin_read, "port" (2026-11-13);
+API_VERSION = 7                # 7: msw_http_* (2026-12-26); 2: msw_app_data and the data/ folder (2026-11-11); 3: msw_pin_read, "port" (2026-11-13);
                                # 4: msw_uart_*, msw_jpeg_*, msw_nn_* (2026-11-14);
                                # 5: msw_on_muse_call, msw_arg_*, "commands" (2026-11-14);
                                # 6: msw_fb_present_rows (2026-11-15)

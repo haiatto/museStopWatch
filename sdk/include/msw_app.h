@@ -52,10 +52,11 @@ typedef struct _lv_font_t lv_font_t;
 extern "C" {
 #endif
 
-#define MSW_API_VERSION 6   /* 2: msw_app_data (2026-11-11); 3: msw_pin_read, the PORT.A start screen (2026-11-13);
+#define MSW_API_VERSION 7   /* 2: msw_app_data (2026-11-11); 3: msw_pin_read, the PORT.A start screen (2026-11-13);
                                4: msw_uart_*, msw_jpeg_*, msw_nn_* (2026-11-14);
                                5: msw_on_muse_call, msw_arg_*, app.json "commands" (2026-11-14);
-                               6: msw_fb_present_rows (2026-11-15) */
+                               6: msw_fb_present_rows (2026-11-15);
+                               7: msw_http_get, msw_http_poll, msw_http_body (2026-12-26) */
 #define MSW_SCREEN_W 466
 #define MSW_SCREEN_H 466
 
@@ -398,6 +399,18 @@ int msw_store_get(const char *key, void *data, size_t cap);   /* bytes read, -1 
  * (graphics, sound, levels) costs no memory. Read-only. NULL (and *size 0)
  * when there is no such file. */
 const void *msw_app_data(const char *name, size_t *size);
+
+/* ---- network (getting text) ---------------------------------------------- */
+
+/* Gets a web address (https:// or http://) in the background, one request at a time; the tick does not wait.
+ * max_bytes: the most the body may be (up to 65536; 0 = 65536). A longer body fails. false: one is running,
+ * no Wi-Fi, not an http(s) address, or no memory. Then msw_http_poll each tick until it is not RUNNING. */
+enum { MSW_HTTP_NONE = 0, MSW_HTTP_RUNNING = 1, MSW_HTTP_DONE = 2, MSW_HTTP_FAILED = -1 };
+bool msw_http_get(const char *url, int max_bytes);
+int msw_http_poll(int *http_status);             /* MSW_HTTP_*; http_status: 200 and so on once DONE (may be NULL) */
+/* The body once DONE, with a 0 after it (text such as JSON can be read as a string); kept until the next
+ * msw_http_get or the app's end. NULL before. */
+const char *msw_http_body(int *len);
 
 /* ---- Muse ---------------------------------------------------------------- */
 
