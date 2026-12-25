@@ -61,9 +61,10 @@ import zlib
 
 SDK = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SDK)
-API_VERSION = 5                # 2: msw_app_data and the data/ folder (2026-11-11); 3: msw_pin_read, "port" (2026-11-13);
+API_VERSION = 6                # 2: msw_app_data and the data/ folder (2026-11-11); 3: msw_pin_read, "port" (2026-11-13);
                                # 4: msw_uart_*, msw_jpeg_*, msw_nn_* (2026-11-14);
-                               # 5: msw_on_muse_call, msw_arg_*, "commands" (2026-11-14)
+                               # 5: msw_on_muse_call, msw_arg_*, "commands" (2026-11-14);
+                               # 6: msw_fb_present_rows (2026-11-15)
 COMMAND_NAME = r"[a-z0-9_]{1,31}"
 COMMANDS_MAX = 4096            # bytes of the ".commands" JSON
 PORT_FNS = ("msw_port_power", "msw_i2c_begin", "msw_pin_read", "msw_uart_begin")   # msw_app_core.c is_port_fn

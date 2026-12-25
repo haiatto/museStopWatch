@@ -19,8 +19,9 @@ CHUNK = 600   # bytes a line: 800 base64 letters, under the 1024 the console tak
 
 
 def open_port(name):
-    s = serial.Serial()
-    s.port, s.baudrate, s.timeout = name, 115200, 0.2
+    # A COM port, or a URL such as rfc2217://localhost:4000 (the Aura USB bridge).
+    s = serial.serial_for_url(name, do_not_open=True)
+    s.baudrate, s.timeout = 115200, 0.2
     s.dtr = False
     s.rts = False
     s.open()

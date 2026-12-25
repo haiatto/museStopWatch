@@ -18,6 +18,7 @@ void msw_font(void) {}
 void msw_fb(void) {}
 void msw_fb_present(void) {}
 void msw_fb_present_rect(void) {}
+void msw_fb_present_rows(void) {}
 void msw_gfx_new(void) {}
 void msw_gfx_free(void) {}
 void msw_gfx_fill(void) {}

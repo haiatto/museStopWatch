@@ -52,9 +52,10 @@ typedef struct _lv_font_t lv_font_t;
 extern "C" {
 #endif
 
-#define MSW_API_VERSION 4   /* 2: msw_app_data (2026-11-11); 3: msw_pin_read, the PORT.A start screen (2026-11-13);
+#define MSW_API_VERSION 6   /* 2: msw_app_data (2026-11-11); 3: msw_pin_read, the PORT.A start screen (2026-11-13);
                                4: msw_uart_*, msw_jpeg_*, msw_nn_* (2026-11-14);
-                               5: msw_on_muse_call, msw_arg_*, app.json "commands" (2026-11-14) */
+                               5: msw_on_muse_call, msw_arg_*, app.json "commands" (2026-11-14);
+                               6: msw_fb_present_rows (2026-11-15) */
 #define MSW_SCREEN_W 466
 #define MSW_SCREEN_H 466
 
@@ -114,6 +115,19 @@ typedef struct {
 msw_gfx_t *msw_fb(void);
 void msw_fb_present(void);                       /* sends the whole buffer to the screen */
 void msw_fb_present_rect(int x, int y, int w, int h);   /* only this part */
+
+/* Sends a part of the screen without the frame buffer (API 6): for each
+ * screen row y of the part, fn fills row[0 .. w-1] (RGB565, native byte
+ * order) with the pixels from column x on. x and w come evened out (the
+ * panel takes even sizes), so use the x and w given to fn. Use it when the
+ * picture comes from somewhere else (a big image that moves): the pixels are
+ * read once, not written to the frame buffer and read again.
+ *   fn runs on the screen's send task while the app's task waits, with a
+ *   small stack (about 2 KB): fill the row only (no large local arrays, no
+ *   other msw_* calls), and keep it quick (the next rows go out meanwhile).
+ *   msw.app.shot (app.screenshot) shows the frame buffer, not these rows. */
+typedef void (*msw_row_fn)(uint16_t *row, int y, int x, int w, void *user);
+void msw_fb_present_rows(int x, int y, int w, int h, msw_row_fn fn, void *user);
 
 /* An off-screen buffer of your own (for a background or a scaled scene);
  * freed with msw_gfx_free or when the app ends. */

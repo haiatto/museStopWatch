@@ -39,7 +39,8 @@ def main():
             os.makedirs(os.path.join(OUT, "lvgl"), exist_ok=True)
             shutil.copy2(src, os.path.join(OUT, "lvgl", base))
             n += 1
-    for dirpath, _, files in os.walk(os.path.join(LVGL, "src")):
+    # lvgl 9.6 keeps its public headers in include/lvgl (lvgl.h includes "include/lvgl/lvgl.h"); src/ holds the rest.
+    for dirpath, _, files in [w for top in ("src", "include") for w in os.walk(os.path.join(LVGL, top))]:
         for f in files:
             if f.endswith(".h"):
                 rel = os.path.relpath(os.path.join(dirpath, f), LVGL)
